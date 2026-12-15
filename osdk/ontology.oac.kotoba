@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tenki
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tenkiweatherapp.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tenki")
+  (:iri-base "https://itonami.cloud/ns/tenki-weather-app#")
+
+  (class :tenki-weather-app/TenkiForecast
+    (:extends [:kotoba/Resource])
+    (:implements [:tenki-weather-app/DomainGovernedArtifact])
+    (:primary-key :tenki-weather-app/forecastId)
+    (:required [:tenki-weather-app/forecastId :tenki-weather-app/regionCode :tenki-weather-app/forecastDate :tenki-weather-app/temperatureCelsius :tenki-weather-app/precipitationMm :tenki-weather-app/weatherCondition :tenki-weather-app/stationId])
+    (:invariant "forecast.sourceStation.isActive == true")
+    (:meaning "Ensures that every published forecast is linked to exactly one active observation station."))
+
+  (class :tenki-weather-app/ObservationStation
+    (:extends [:kotoba/Resource])
+    (:implements [:tenki-weather-app/DomainGovernedArtifact])
+    (:primary-key :tenki-weather-app/stationId)
+    (:required [:tenki-weather-app/stationId :tenki-weather-app/stationName :tenki-weather-app/latitude :tenki-weather-app/longitude :tenki-weather-app/isActive])
+    (:invariant "buildArtifact.parentRelease != null")
+    (:meaning "Guarantees that every build artifact is traceable to a Kotodama release."))
+
+  (class :tenki-weather-app/AppBuildArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:tenki-weather-app/DomainGovernedArtifact])
+    (:primary-key :tenki-weather-app/artifactId)
+    (:required [:tenki-weather-app/artifactId :tenki-weather-app/buildTool :tenki-weather-app/buildTimestamp :tenki-weather-app/targetPlatform :tenki-weather-app/isRelease :tenki-weather-app/releaseId])
+    (:invariant "view.isMounted == false || view.renderCount > 0")
+    (:meaning "Enforces that a view component cannot be mounted more than once without being unmounted first."))
+
+  (class :tenki-weather-app/TenkiAppView
+    (:extends [:kotoba/Resource])
+    (:implements [:tenki-weather-app/DomainGovernedArtifact])
+    (:primary-key :tenki-weather-app/viewId)
+    (:required [:tenki-weather-app/viewId :tenki-weather-app/componentName :tenki-weather-app/entryPoint :tenki-weather-app/renderCount :tenki-weather-app/isMounted :tenki-weather-app/artifactId :tenki-weather-app/forecastId])
+    (:invariant "release.isStable == true implies release.buildArtifacts.size > 0")
+    (:meaning "Prevents a release from being promoted to stable if it has no associated build artifacts."))
+
+  (class :tenki-weather-app/KotodamaRelease
+    (:extends [:kotoba/Resource])
+    (:implements [:tenki-weather-app/DomainGovernedArtifact])
+    (:primary-key :tenki-weather-app/releaseId)
+    (:required [:tenki-weather-app/releaseId :tenki-weather-app/releaseVersion :tenki-weather-app/releaseDate :tenki-weather-app/releaseNotes :tenki-weather-app/isStable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Kotoba S-form release record tracking versioned deployments of the application."))
+
+  (relation :tenki-weather-app/forecastFromStation
+    (:from :tenki-weather-app/ObservationStation)
+    (:to :tenki-weather-app/TenkiForecast)
+    (:foreign-key :tenki-weather-app/stationId))
+
+  (relation :tenki-weather-app/buildForRelease
+    (:from :tenki-weather-app/KotodamaRelease)
+    (:to :tenki-weather-app/AppBuildArtifact)
+    (:foreign-key :tenki-weather-app/releaseId))
+
+  (relation :tenki-weather-app/viewInBuild
+    (:from :tenki-weather-app/AppBuildArtifact)
+    (:to :tenki-weather-app/TenkiAppView)
+    (:foreign-key :tenki-weather-app/artifactId))
+
+  (relation :tenki-weather-app/forecastForView
+    (:from :tenki-weather-app/TenkiForecast)
+    (:to :tenki-weather-app/TenkiAppView)
+    (:foreign-key :tenki-weather-app/forecastId))
+
+  (action :tenki-weather-app/publish-forecast
+    (:target :tenki-weather-app/TenkiForecast)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new weather forecast record for a given region and time window."))
+
+  (action :tenki-weather-app/deactivate-station
+    (:target :tenki-weather-app/ObservationStation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an observation station as inactive, halting data collection."))
+
+  (action :tenki-weather-app/trigger-build
+    (:target :tenki-weather-app/AppBuildArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new build artifact generation for the specified target platform."))
+
+  (action :tenki-weather-app/mount-view
+    (:target :tenki-weather-app/TenkiAppView)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a view component as mounted and increments its render count."))
+
+  (action :tenki-weather-app/promote-release
+    (:target :tenki-weather-app/KotodamaRelease)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promotes a release to stable status, making it available for production deployment."))
+
+)
