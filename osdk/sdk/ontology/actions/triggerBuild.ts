@@ -11,22 +11,34 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace triggerBuild {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    artifactSizeBytes: {
+      displayName: 'ArtifactSizeBytes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    buildStatus: {
+      displayName: 'BuildStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    buildTimestamp: {
-      displayName: 'BuildTimestamp';
+    buildVersion: {
+      displayName: 'BuildVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    builtAt: {
+      displayName: 'BuiltAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
-    buildTool: {
-      displayName: 'BuildTool';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,6 +53,12 @@ export namespace triggerBuild {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,20 +71,26 @@ export namespace triggerBuild {
       nullable: false;
       type: 'string';
     };
-    isRelease: {
-      displayName: 'IsRelease';
+    isPromoted: {
+      displayName: 'IsPromoted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    releaseId: {
-      displayName: 'ReleaseId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    targetPlatform: {
-      displayName: 'TargetPlatform';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    triggeredBy: {
+      displayName: 'TriggeredBy';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +110,36 @@ export namespace triggerBuild {
   };
 
   /**
-   * Initiates a new build artifact generation for the specified target platform.
+   * Creates a new build artifact record with buildStatus set to building and records the triggering entity.
    */
   export interface Params {
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+    readonly artifactSizeBytes?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly buildStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly buildTool: ActionParam.PrimitiveType<'string'>;
+    readonly buildVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly builtAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRelease?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPromoted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly releaseId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetPlatform: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly triggeredBy: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace triggerBuild {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates a new build artifact generation for the specified target platform.
+     * Creates a new build artifact record with buildStatus set to building and records the triggering entity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: triggerBuild.Params,
@@ -132,29 +164,33 @@ export namespace triggerBuild {
 }
 
 /**
- * Initiates a new build artifact generation for the specified target platform.
+ * Creates a new build artifact record with buildStatus set to building and records the triggering entity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactId
- * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
- * @param {ActionParam.PrimitiveType<"string">} buildTool
+ * @param {ActionParam.PrimitiveType<"integer">} [artifactSizeBytes]
+ * @param {ActionParam.PrimitiveType<"string">} buildStatus
+ * @param {ActionParam.PrimitiveType<"string">} buildVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} [builtAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRelease]
- * @param {ActionParam.PrimitiveType<"string">} [releaseId]
- * @param {ActionParam.PrimitiveType<"string">} targetPlatform
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPromoted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} triggeredBy
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface triggerBuild extends ActionDefinition<triggerBuild.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'triggerBuild';
-    description: 'Initiates a new build artifact generation for the specified target platform.';
+    description: 'Creates a new build artifact record with buildStatus set to building and records the triggering entity.';
     displayName: 'Trigger Build';
     modifiedEntities: {
       AppBuildArtifact: {

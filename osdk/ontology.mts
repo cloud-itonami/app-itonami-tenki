@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,122 +34,147 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tenki under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objTenkiForecast = defineObject({
-  apiName: "TenkiForecast",
-  displayName: "Weather Forecast",
-  pluralDisplayName: "Weather Forecasts",
-  description: "A weather forecast record for a specific region and time window, produced by the tenki.etzhayyim.com service.",
-  primaryKeyPropertyApiName: "forecastId",
-  titlePropertyApiName: "forecastId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    forecastId: str(),
-    regionCode: str(),
-    forecastDate: ts(),
-    temperatureCelsius: dbl(),
-    precipitationMm: dbl(),
-    weatherCondition: str(),
-    stationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objObservationStation = defineObject({
   apiName: "ObservationStation",
   displayName: "Observation Station",
   pluralDisplayName: "Observation Stations",
-  description: "A physical weather observation station that collects and reports meteorological data.",
-  primaryKeyPropertyApiName: "stationId",
-  titlePropertyApiName: "stationId",
+  description: "A physical weather observation station that records environmental measurements and feeds data into the forecast pipeline.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    stationId: str(),
+    entityId: str(),
+    stationCode: str(),
     stationName: str(),
     latitude: dbl(),
     longitude: dbl(),
+    elevationMeters: int(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAppBuildArtifact = defineObject({
-  apiName: "AppBuildArtifact",
-  displayName: "Application Build Artifact",
-  pluralDisplayName: "Application Build Artifacts",
-  description: "A compiled build artifact produced by the shadow-cljs or Tauri build pipeline for distribution.",
-  primaryKeyPropertyApiName: "artifactId",
-  titlePropertyApiName: "artifactId",
+export const objTenkiForecast = defineObject({
+  apiName: "TenkiForecast",
+  displayName: "Weather Forecast",
+  pluralDisplayName: "Weather Forecasts",
+  description: "A generated weather forecast record produced from observation station data, covering a specific geographic region and time window.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    artifactId: str(),
-    buildTool: str(),
-    buildTimestamp: ts(),
-    targetPlatform: str(),
-    isRelease: bool(),
-    releaseId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    forecastRegion: str(),
+    forecastDate: ts(),
+    temperatureCelsius: dbl(),
+    precipitationProbability: dbl(),
+    windSpeedKph: dbl(),
+    weatherCondition: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,24 +182,54 @@ export const objAppBuildArtifact = defineObject({
 
 export const objTenkiAppView = defineObject({
   apiName: "TenkiAppView",
-  displayName: "App View Component",
-  pluralDisplayName: "App View Components",
-  description: "A ClojureScript reagent/re-frame view component rendered in the weather application UI.",
-  primaryKeyPropertyApiName: "viewId",
-  titlePropertyApiName: "viewId",
+  displayName: "App View",
+  pluralDisplayName: "App Views",
+  description: "A rendered view of the weather application displaying forecast data, station information, and UI state for a specific deployment target.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    viewId: str(),
-    componentName: str(),
-    entryPoint: str(),
-    renderCount: int(),
+    entityId: str(),
+    viewName: str(),
+    targetPlatform: str(),
     isMounted: bool(),
-    artifactId: str(),
-    forecastId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    mountedAt: ts(),
+    componentPath: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAppBuildArtifact = defineObject({
+  apiName: "AppBuildArtifact",
+  displayName: "Build Artifact",
+  pluralDisplayName: "Build Artifacts",
+  description: "A compiled build artifact produced by the shadow-cljs pipeline, representing a deployable version of the weather application.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    buildVersion: str(),
+    buildStatus: str(),
+    triggeredBy: str(),
+    artifactSizeBytes: int(),
+    builtAt: ts(),
+    isPromoted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,29 +239,149 @@ export const objKotodamaRelease = defineObject({
   apiName: "KotodamaRelease",
   displayName: "Kotodama Release",
   pluralDisplayName: "Kotodama Releases",
-  description: "A Kotoba S-form release record tracking versioned deployments of the application.",
-  primaryKeyPropertyApiName: "releaseId",
-  titlePropertyApiName: "releaseId",
+  description: "A governed release record in the Kotodama system that tracks the lifecycle of a software release from draft through validation to deployment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    releaseId: str(),
+    entityId: str(),
     releaseVersion: str(),
-    releaseDate: ts(),
-    releaseNotes: str(),
-    isStable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    releaseStatus: str(),
+    approvedAt: ts(),
+    deployedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkForecastFromStation = defineLink({
-  apiName: "forecastFromStation",
+export const objForecastSourceStation = defineObject({
+  apiName: "ForecastSourceStation",
+  displayName: "Forecast Source Station",
+  pluralDisplayName: "Forecast Source Stations",
+  description: "A record linking a specific observation station to a forecast, indicating which station's data was used as input for forecast generation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    dataWeight: dbl(),
+    dataFreshnessHours: int(),
+    isPrimarySource: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkStationProvidesForecast = defineLink({
+  apiName: "stationProvidesForecast",
   one: {
     object: objObservationStation,
+    metadata: {
+      apiName: "forecasts",
+      displayName: "forecasts",
+      pluralDisplayName: "forecasts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTenkiForecast,
+    metadata: {
+      apiName: "sourceStations",
+      displayName: "sourceStations",
+      pluralDisplayName: "sourceStations",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkForecastDisplayedIn = defineLink({
+  apiName: "forecastDisplayedIn",
+  one: {
+    object: objTenkiForecast,
+    metadata: {
+      apiName: "appViews",
+      displayName: "appViews",
+      pluralDisplayName: "appViews",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTenkiAppView,
+    metadata: {
+      apiName: "forecast",
+      displayName: "forecast",
+      pluralDisplayName: "forecast",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkBuildPromotesRelease = defineLink({
+  apiName: "buildPromotesRelease",
+  one: {
+    object: objAppBuildArtifact,
+    metadata: {
+      apiName: "releases",
+      displayName: "releases",
+      pluralDisplayName: "releases",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotodamaRelease,
+    metadata: {
+      apiName: "buildArtifact",
+      displayName: "buildArtifact",
+      pluralDisplayName: "buildArtifact",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkReleaseDeploysView = defineLink({
+  apiName: "releaseDeploysView",
+  one: {
+    object: objKotodamaRelease,
+    metadata: {
+      apiName: "deployedViews",
+      displayName: "deployedViews",
+      pluralDisplayName: "deployedViews",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTenkiAppView,
+    metadata: {
+      apiName: "release",
+      displayName: "release",
+      pluralDisplayName: "release",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSourceStationFeedsForecast = defineLink({
+  apiName: "sourceStationFeedsForecast",
+  one: {
+    object: objForecastSourceStation,
     metadata: {
       apiName: "forecasts",
       displayName: "forecasts",
@@ -220,87 +398,83 @@ export const linkForecastFromStation = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "stationId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkBuildForRelease = defineLink({
-  apiName: "buildForRelease",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tenkiWeatherForecastToRepositoryAnchor",
   one: {
-    object: objKotodamaRelease,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "buildArtifacts",
-      displayName: "buildArtifacts",
-      pluralDisplayName: "buildArtifacts",
+      apiName: "tenkiWeatherForecastGovernedRecords",
+      displayName: "tenkiWeatherForecastGovernedRecords",
+      pluralDisplayName: "tenkiWeatherForecastGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAppBuildArtifact,
+    object: objObservationStation,
     metadata: {
-      apiName: "parentRelease",
-      displayName: "parentRelease",
-      pluralDisplayName: "parentRelease",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "releaseId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkViewInBuild = defineLink({
-  apiName: "viewInBuild",
+export const linkToCanonicalParent = defineLink({
+  apiName: "tenkiWeatherForecastToCanonicalParent",
   one: {
-    object: objAppBuildArtifact,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "includedViews",
-      displayName: "includedViews",
-      pluralDisplayName: "includedViews",
+      apiName: "tenkiWeatherForecastDomainItems",
+      displayName: "tenkiWeatherForecastDomainItems",
+      pluralDisplayName: "tenkiWeatherForecastDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objTenkiAppView,
+    object: objObservationStation,
     metadata: {
-      apiName: "containingBuild",
-      displayName: "containingBuild",
-      pluralDisplayName: "containingBuild",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "artifactId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const linkForecastForView = defineLink({
-  apiName: "forecastForView",
-  one: {
-    object: objTenkiForecast,
-    metadata: {
-      apiName: "displayedViews",
-      displayName: "displayedViews",
-      pluralDisplayName: "displayedViews",
-      visibility: "NORMAL",
-    },
+export const actionDeactivateStation = defineCreateObjectAction({
+  objectType: objObservationStation,
+  apiName: "deactivate-station",
+  displayName: "Deactivate Station",
+  description: "Sets the isActive property to false, removing the station from active forecast data collection.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    stationCode: reqStr(),
+    stationName: reqStr(),
+    latitude: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
-  toMany: {
-    object: objTenkiAppView,
-    metadata: {
-      apiName: "sourceForecast",
-      displayName: "sourceForecast",
-      pluralDisplayName: "sourceForecast",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "forecastId",
 });
 
 export const actionPublishForecast = defineCreateObjectAction({
   objectType: objTenkiForecast,
   apiName: "publish-forecast",
   displayName: "Publish Forecast",
-  description: "Publishes a new weather forecast record for a given region and time window.",
+  description: "Sets isPublished to true, making the forecast available for display in app views.",
   status: "active",
   parameterConfiguration: {
-    forecastId: reqStr(),
-    regionCode: reqStr(),
+    entityId: reqStr(),
+    forecastRegion: reqStr(),
     forecastDate: reqTs(),
     temperatureCelsius: reqDbl(),
     egressPermitted: reqBool(),
@@ -311,17 +485,17 @@ export const actionPublishForecast = defineCreateObjectAction({
   },
 });
 
-export const actionDeactivateStation = defineCreateObjectAction({
-  objectType: objObservationStation,
-  apiName: "deactivate-station",
-  displayName: "Deactivate Station",
-  description: "Marks an observation station as inactive, halting data collection.",
+export const actionMountView = defineCreateObjectAction({
+  objectType: objTenkiAppView,
+  apiName: "mount-view",
+  displayName: "Mount App View",
+  description: "Sets isMounted to true and records the mountedAt timestamp, activating the view for users.",
   status: "active",
   parameterConfiguration: {
-    stationId: reqStr(),
-    stationName: reqStr(),
-    latitude: reqDbl(),
-    longitude: reqDbl(),
+    entityId: reqStr(),
+    viewName: reqStr(),
+    targetPlatform: reqStr(),
+    isMounted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -334,32 +508,13 @@ export const actionTriggerBuild = defineCreateObjectAction({
   objectType: objAppBuildArtifact,
   apiName: "trigger-build",
   displayName: "Trigger Build",
-  description: "Initiates a new build artifact generation for the specified target platform.",
+  description: "Creates a new build artifact record with buildStatus set to building and records the triggering entity.",
   status: "active",
   parameterConfiguration: {
-    artifactId: reqStr(),
-    buildTool: reqStr(),
-    buildTimestamp: reqTs(),
-    targetPlatform: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionMountView = defineCreateObjectAction({
-  objectType: objTenkiAppView,
-  apiName: "mount-view",
-  displayName: "Mount View",
-  description: "Marks a view component as mounted and increments its render count.",
-  status: "active",
-  parameterConfiguration: {
-    viewId: reqStr(),
-    componentName: reqStr(),
-    entryPoint: reqStr(),
-    renderCount: reqInt(),
+    entityId: reqStr(),
+    buildVersion: reqStr(),
+    buildStatus: reqStr(),
+    triggeredBy: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -372,13 +527,32 @@ export const actionPromoteRelease = defineCreateObjectAction({
   objectType: objKotodamaRelease,
   apiName: "promote-release",
   displayName: "Promote Release",
-  description: "Promotes a release to stable status, making it available for production deployment.",
+  description: "Advances the releaseStatus from approved to deployed and records the deployedAt timestamp.",
   status: "active",
   parameterConfiguration: {
-    releaseId: reqStr(),
+    entityId: reqStr(),
     releaseVersion: reqStr(),
-    releaseDate: reqTs(),
-    releaseNotes: reqStr(),
+    releaseStatus: reqStr(),
+    approvedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionArchiveRelease = defineCreateObjectAction({
+  objectType: objKotodamaRelease,
+  apiName: "archive-release",
+  displayName: "Archive Release",
+  description: "Sets the releaseStatus to archived, removing the release from active deployment pipelines.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    releaseVersion: reqStr(),
+    releaseStatus: reqStr(),
+    approvedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

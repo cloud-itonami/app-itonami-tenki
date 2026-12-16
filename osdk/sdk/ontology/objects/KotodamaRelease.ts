@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AppBuildArtifact } from './AppBuildArtifact.js';
+import type { TenkiAppView } from './TenkiAppView.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,39 @@ import type {
 
 export namespace KotodamaRelease {
   export type PropertyKeys =
+    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'deployedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isStable'
-    | 'releaseDate'
-    | 'releaseId'
-    | 'releaseNotes'
+    | 'ontologyVerificationState'
+    | 'releaseStatus'
     | 'releaseVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly buildArtifacts: AppBuildArtifact.ObjectSet;
+    readonly buildArtifact: $SingleLinkAccessor<AppBuildArtifact>;
+    readonly deployedViews: TenkiAppView.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedAt'
+     */
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,9 +60,21 @@ export namespace KotodamaRelease {
     /**
      *   property status: active
      *
+     *   display name: 'DeployedAt'
+     */
+    readonly deployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,33 +90,27 @@ export namespace KotodamaRelease {
     /**
      *   property status: active
      *
-     *   display name: 'IsStable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isStable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseDate'
+     *   display name: 'ReleaseStatus'
      */
-    readonly releaseDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReleaseId'
-     */
-    readonly releaseId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReleaseNotes'
-     */
-    readonly releaseNotes: $PropType['string'] | undefined;
+    readonly releaseStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReleaseVersion'
      */
     readonly releaseVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +144,16 @@ export interface KotodamaRelease extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'KotodamaRelease';
-  primaryKeyApiName: 'releaseId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: KotodamaRelease.ObjectSet;
     props: KotodamaRelease.Props;
     linksType: KotodamaRelease.Links;
     strictProps: KotodamaRelease.StrictProps;
-    requiredProps: 'releaseId';
+    requiredProps: 'entityId';
     apiName: 'KotodamaRelease';
-    description: 'A Kotoba S-form release record tracking versioned deployments of the application.';
+    description: 'A governed release record in the Kotodama system that tracks the lifecycle of a software release from draft through validation to deployment.';
     displayName: 'Kotodama Release';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,31 @@ export interface KotodamaRelease extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      buildArtifacts: $ObjectMetadata.Link<AppBuildArtifact, true>;
+      buildArtifact: $ObjectMetadata.Link<AppBuildArtifact, false>;
+      deployedViews: $ObjectMetadata.Link<TenkiAppView, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'releaseId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedAt'
+       */
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -160,9 +196,21 @@ export interface KotodamaRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DeployedAt'
+       */
+      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +226,27 @@ export interface KotodamaRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsStable'
+       *   display name: 'OntologyVerificationState'
        */
-      isStable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseDate'
+       *   display name: 'ReleaseStatus'
        */
-      releaseDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReleaseId'
-       */
-      releaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReleaseNotes'
-       */
-      releaseNotes: $PropertyDef<'string', 'nullable', 'single'>;
+      releaseStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReleaseVersion'
        */
       releaseVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +262,7 @@ export interface KotodamaRelease extends $ObjectTypeDefinition {
     };
     rid: 'ri.KotodamaRelease';
     status: 'ACTIVE';
-    titleProperty: 'releaseId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +272,7 @@ export const KotodamaRelease = {
   type: 'object',
   apiName: 'KotodamaRelease',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'releaseId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.KotodamaRelease',

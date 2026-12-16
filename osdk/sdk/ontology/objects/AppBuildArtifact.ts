@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KotodamaRelease } from './KotodamaRelease.js';
-import type { TenkiAppView } from './TenkiAppView.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,43 +17,58 @@ import type {
 
 export namespace AppBuildArtifact {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'buildTimestamp'
-    | 'buildTool'
+    | 'artifactSizeBytes'
+    | 'buildStatus'
+    | 'buildVersion'
+    | 'builtAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRelease'
-    | 'releaseId'
-    | 'targetPlatform'
+    | 'isPromoted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'triggeredBy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly includedViews: TenkiAppView.ObjectSet;
-    readonly parentRelease: $SingleLinkAccessor<KotodamaRelease>;
+    readonly releases: KotodamaRelease.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'ArtifactSizeBytes'
      */
-    readonly artifactId: $PropType['string'];
+    readonly artifactSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BuildTimestamp'
+     *   display name: 'BuildStatus'
      */
-    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    readonly buildStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BuildTool'
+     *   display name: 'BuildVersion'
      */
-    readonly buildTool: $PropType['string'] | undefined;
+    readonly buildVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BuiltAt'
+     */
+    readonly builtAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,6 +84,12 @@ export namespace AppBuildArtifact {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +102,27 @@ export namespace AppBuildArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsRelease'
+     *   display name: 'IsPromoted'
      */
-    readonly isRelease: $PropType['boolean'] | undefined;
+    readonly isPromoted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReleaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly releaseId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetPlatform'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetPlatform: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriggeredBy'
+     */
+    readonly triggeredBy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,17 +156,17 @@ export interface AppBuildArtifact extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AppBuildArtifact';
-  primaryKeyApiName: 'artifactId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AppBuildArtifact.ObjectSet;
     props: AppBuildArtifact.Props;
     linksType: AppBuildArtifact.Links;
     strictProps: AppBuildArtifact.StrictProps;
-    requiredProps: 'artifactId';
+    requiredProps: 'entityId';
     apiName: 'AppBuildArtifact';
-    description: 'A compiled build artifact produced by the shadow-cljs or Tauri build pipeline for distribution.';
-    displayName: 'Application Build Artifact';
+    description: 'A compiled build artifact produced by the shadow-cljs pipeline, representing a deployable version of the weather application.';
+    displayName: 'Build Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,37 +174,48 @@ export interface AppBuildArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      includedViews: $ObjectMetadata.Link<TenkiAppView, true>;
-      parentRelease: $ObjectMetadata.Link<KotodamaRelease, false>;
+      releases: $ObjectMetadata.Link<KotodamaRelease, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'artifactId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'ArtifactSizeBytes'
        */
-      artifactId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BuildTimestamp'
+       *   display name: 'BuildStatus'
        */
-      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      buildStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BuildTool'
+       *   display name: 'BuildVersion'
        */
-      buildTool: $PropertyDef<'string', 'nullable', 'single'>;
+      buildVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BuiltAt'
+       */
+      builtAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +231,12 @@ export interface AppBuildArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +249,27 @@ export interface AppBuildArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRelease'
+       *   display name: 'IsPromoted'
        */
-      isRelease: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPromoted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReleaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      releaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetPlatform'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetPlatform: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriggeredBy'
+       */
+      triggeredBy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +285,7 @@ export interface AppBuildArtifact extends $ObjectTypeDefinition {
     };
     rid: 'ri.AppBuildArtifact';
     status: 'ACTIVE';
-    titleProperty: 'artifactId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +295,7 @@ export const AppBuildArtifact = {
   type: 'object',
   apiName: 'AppBuildArtifact',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'artifactId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AppBuildArtifact',

@@ -11,10 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace promoteRelease {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approvedAt: {
+      displayName: 'ApprovedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    deployedAt: {
+      displayName: 'DeployedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -22,6 +40,12 @@ export namespace promoteRelease {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,26 +59,14 @@ export namespace promoteRelease {
       nullable: false;
       type: 'string';
     };
-    isStable: {
-      displayName: 'IsStable';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    releaseDate: {
-      displayName: 'ReleaseDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    releaseId: {
-      displayName: 'ReleaseId';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    releaseNotes: {
-      displayName: 'ReleaseNotes';
+    releaseStatus: {
+      displayName: 'ReleaseStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -63,6 +75,12 @@ export namespace promoteRelease {
       displayName: 'ReleaseVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace promoteRelease {
   };
 
   /**
-   * Promotes a release to stable status, making it available for production deployment.
+   * Advances the releaseStatus from approved to deployed and records the deployedAt timestamp.
    */
   export interface Params {
+    readonly approvedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isStable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly releaseDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly releaseId: ActionParam.PrimitiveType<'string'>;
-
-    readonly releaseNotes: ActionParam.PrimitiveType<'string'>;
+    readonly releaseStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly releaseVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace promoteRelease {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Promotes a release to stable status, making it available for production deployment.
+     * Advances the releaseStatus from approved to deployed and records the deployedAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: promoteRelease.Params,
@@ -124,28 +148,31 @@ export namespace promoteRelease {
 }
 
 /**
- * Promotes a release to stable status, making it available for production deployment.
+ * Advances the releaseStatus from approved to deployed and records the deployedAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} approvedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isStable]
- * @param {ActionParam.PrimitiveType<"timestamp">} releaseDate
- * @param {ActionParam.PrimitiveType<"string">} releaseId
- * @param {ActionParam.PrimitiveType<"string">} releaseNotes
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} releaseStatus
  * @param {ActionParam.PrimitiveType<"string">} releaseVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface promoteRelease extends ActionDefinition<promoteRelease.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'promoteRelease';
-    description: 'Promotes a release to stable status, making it available for production deployment.';
+    description: 'Advances the releaseStatus from approved to deployed and records the deployedAt timestamp.';
     displayName: 'Promote Release';
     modifiedEntities: {
       KotodamaRelease: {

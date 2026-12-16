@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/tenki-weather-app-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/tenki-weather-forecast-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-tenki-v1';
 /**
