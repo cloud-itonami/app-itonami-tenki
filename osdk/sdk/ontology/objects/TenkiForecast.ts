@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ObservationStation } from './ObservationStation.js';
 import type { TenkiAppView } from './TenkiAppView.js';
+import type { ForecastSourceStation } from './ForecastSourceStation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +19,36 @@ import type {
 
 export namespace TenkiForecast {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'forecastDate'
-    | 'forecastId'
+    | 'forecastRegion'
     | 'governanceStatus'
-    | 'precipitationMm'
-    | 'regionCode'
-    | 'stationId'
+    | 'ontologyVerificationState'
+    | 'precipitationProbability'
+    | 'repositoryAnchorId'
     | 'temperatureCelsius'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weatherCondition';
+    | 'weatherCondition'
+    | 'windSpeedKph';
 
   export interface Links {
-    readonly displayedViews: TenkiAppView.ObjectSet;
-    readonly sourceStation: $SingleLinkAccessor<ObservationStation>;
+    readonly appViews: TenkiAppView.ObjectSet;
+    readonly sourceStation: $SingleLinkAccessor<ForecastSourceStation>;
+    readonly sourceStations: $SingleLinkAccessor<ObservationStation>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +64,12 @@ export namespace TenkiForecast {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -65,9 +82,9 @@ export namespace TenkiForecast {
     /**
      *   property status: active
      *
-     *   display name: 'ForecastId'
+     *   display name: 'ForecastRegion'
      */
-    readonly forecastId: $PropType['string'];
+    readonly forecastRegion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +94,21 @@ export namespace TenkiForecast {
     /**
      *   property status: active
      *
-     *   display name: 'PrecipitationMm'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly precipitationMm: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'PrecipitationProbability'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly precipitationProbability: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,6 +133,12 @@ export namespace TenkiForecast {
      *   display name: 'WeatherCondition'
      */
     readonly weatherCondition: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WindSpeedKph'
+     */
+    readonly windSpeedKph: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,16 +160,16 @@ export interface TenkiForecast extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TenkiForecast';
-  primaryKeyApiName: 'forecastId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TenkiForecast.ObjectSet;
     props: TenkiForecast.Props;
     linksType: TenkiForecast.Links;
     strictProps: TenkiForecast.StrictProps;
-    requiredProps: 'forecastId';
+    requiredProps: 'entityId';
     apiName: 'TenkiForecast';
-    description: 'A weather forecast record for a specific region and time window, produced by the tenki.etzhayyim.com service.';
+    description: 'A generated weather forecast record produced from observation station data, covering a specific geographic region and time window.';
     displayName: 'Weather Forecast';
     icon: {
       type: 'blueprint';
@@ -155,19 +178,26 @@ export interface TenkiForecast extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      displayedViews: $ObjectMetadata.Link<TenkiAppView, true>;
-      sourceStation: $ObjectMetadata.Link<ObservationStation, false>;
+      appViews: $ObjectMetadata.Link<TenkiAppView, true>;
+      sourceStation: $ObjectMetadata.Link<ForecastSourceStation, false>;
+      sourceStations: $ObjectMetadata.Link<ObservationStation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'forecastId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +213,12 @@ export interface TenkiForecast extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -195,9 +231,9 @@ export interface TenkiForecast extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ForecastId'
+       *   display name: 'ForecastRegion'
        */
-      forecastId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      forecastRegion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,21 +243,21 @@ export interface TenkiForecast extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PrecipitationMm'
+       *   display name: 'OntologyVerificationState'
        */
-      precipitationMm: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'PrecipitationProbability'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      precipitationProbability: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      stationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,10 +282,16 @@ export interface TenkiForecast extends $ObjectTypeDefinition {
        *   display name: 'WeatherCondition'
        */
       weatherCondition: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WindSpeedKph'
+       */
+      windSpeedKph: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.TenkiForecast';
     status: 'ACTIVE';
-    titleProperty: 'forecastId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +301,7 @@ export const TenkiForecast = {
   type: 'object',
   apiName: 'TenkiForecast',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'forecastId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TenkiForecast',

@@ -2,102 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.tenkiweatherapp.ontology
+(ontology cloud.itonami.tenkiweatherforecast.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-tenki")
-  (:iri-base "https://itonami.cloud/ns/tenki-weather-app#")
+  (:iri-base "https://itonami.cloud/ns/tenki-weather-forecast#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :tenki-weather-app/TenkiForecast
+  (class :tenki-weather-forecast/ObservationStation
     (:extends [:kotoba/Resource])
-    (:implements [:tenki-weather-app/DomainGovernedArtifact])
-    (:primary-key :tenki-weather-app/forecastId)
-    (:required [:tenki-weather-app/forecastId :tenki-weather-app/regionCode :tenki-weather-app/forecastDate :tenki-weather-app/temperatureCelsius :tenki-weather-app/precipitationMm :tenki-weather-app/weatherCondition :tenki-weather-app/stationId])
-    (:invariant "forecast.sourceStation.isActive == true")
-    (:meaning "Ensures that every published forecast is linked to exactly one active observation station."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tenki-weather-forecast/entityId)
+    (:required [:tenki-weather-forecast/entityId :tenki-weather-forecast/stationCode :tenki-weather-forecast/stationName :tenki-weather-forecast/latitude :tenki-weather-forecast/longitude :tenki-weather-forecast/elevationMeters :tenki-weather-forecast/isActive])
+    (:invariant "ObservationStation.isActive == true implies latitude != null AND longitude != null AND stationCode != null")
+    (:meaning "Enforces that an observation station must have valid geographic coordinates and a non-null station code before it can be activated for data"))
 
-  (class :tenki-weather-app/ObservationStation
+  (class :tenki-weather-forecast/TenkiForecast
     (:extends [:kotoba/Resource])
-    (:implements [:tenki-weather-app/DomainGovernedArtifact])
-    (:primary-key :tenki-weather-app/stationId)
-    (:required [:tenki-weather-app/stationId :tenki-weather-app/stationName :tenki-weather-app/latitude :tenki-weather-app/longitude :tenki-weather-app/isActive])
-    (:invariant "buildArtifact.parentRelease != null")
-    (:meaning "Guarantees that every build artifact is traceable to a Kotodama release."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tenki-weather-forecast/entityId)
+    (:required [:tenki-weather-forecast/entityId :tenki-weather-forecast/forecastRegion :tenki-weather-forecast/forecastDate :tenki-weather-forecast/temperatureCelsius :tenki-weather-forecast/precipitationProbability :tenki-weather-forecast/windSpeedKph :tenki-weather-forecast/weatherCondition])
+    (:invariant "TenkiForecast.isPublished == true implies temperatureCelsius != null AND precipitationProbability != null AND forecastDate > now()")
+    (:meaning "Ensures that a forecast cannot be published unless all required prediction fields are populated and the forecast date is in the future."))
 
-  (class :tenki-weather-app/AppBuildArtifact
+  (class :tenki-weather-forecast/TenkiAppView
     (:extends [:kotoba/Resource])
-    (:implements [:tenki-weather-app/DomainGovernedArtifact])
-    (:primary-key :tenki-weather-app/artifactId)
-    (:required [:tenki-weather-app/artifactId :tenki-weather-app/buildTool :tenki-weather-app/buildTimestamp :tenki-weather-app/targetPlatform :tenki-weather-app/isRelease :tenki-weather-app/releaseId])
-    (:invariant "view.isMounted == false || view.renderCount > 0")
-    (:meaning "Enforces that a view component cannot be mounted more than once without being unmounted first."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tenki-weather-forecast/entityId)
+    (:required [:tenki-weather-forecast/entityId :tenki-weather-forecast/viewName :tenki-weather-forecast/targetPlatform :tenki-weather-forecast/isMounted :tenki-weather-forecast/mountedAt :tenki-weather-forecast/componentPath])
+    (:invariant "AppBuildArtifact.isPromoted == true implies KotodamaRelease.releaseStatus == 'approved' AND validationDigest matches")
+    (:meaning "Prevents promotion of a build artifact unless the associated Kotodama release has been approved and the validation digest matches."))
 
-  (class :tenki-weather-app/TenkiAppView
+  (class :tenki-weather-forecast/AppBuildArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:tenki-weather-app/DomainGovernedArtifact])
-    (:primary-key :tenki-weather-app/viewId)
-    (:required [:tenki-weather-app/viewId :tenki-weather-app/componentName :tenki-weather-app/entryPoint :tenki-weather-app/renderCount :tenki-weather-app/isMounted :tenki-weather-app/artifactId :tenki-weather-app/forecastId])
-    (:invariant "release.isStable == true implies release.buildArtifacts.size > 0")
-    (:meaning "Prevents a release from being promoted to stable if it has no associated build artifacts."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tenki-weather-forecast/entityId)
+    (:required [:tenki-weather-forecast/entityId :tenki-weather-forecast/buildVersion :tenki-weather-forecast/buildStatus :tenki-weather-forecast/triggeredBy :tenki-weather-forecast/artifactSizeBytes :tenki-weather-forecast/builtAt :tenki-weather-forecast/isPromoted])
+    (:invariant "TenkiAppView.isMounted == true implies exists(f: TenkiForecast | f.isPublished == true AND exists(r: KotodamaRelease | r.releaseStatus == 'd")
+    (:meaning "Guarantees that an app view cannot be mounted unless it is associated with at least one published forecast and its release has been deployed"))
 
-  (class :tenki-weather-app/KotodamaRelease
+  (class :tenki-weather-forecast/KotodamaRelease
     (:extends [:kotoba/Resource])
-    (:implements [:tenki-weather-app/DomainGovernedArtifact])
-    (:primary-key :tenki-weather-app/releaseId)
-    (:required [:tenki-weather-app/releaseId :tenki-weather-app/releaseVersion :tenki-weather-app/releaseDate :tenki-weather-app/releaseNotes :tenki-weather-app/isStable])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tenki-weather-forecast/entityId)
+    (:required [:tenki-weather-forecast/entityId :tenki-weather-forecast/releaseVersion :tenki-weather-forecast/releaseStatus :tenki-weather-forecast/approvedAt :tenki-weather-forecast/deployedAt])
+    (:invariant "KotodamaRelease.egressPermitted == false implies no outbound network action is permitted for this release")
+    (:meaning "Enforces the Green-Cross ADR-2608130100 egress posture by ensuring that no release with egressPermitted == false can trigger outbound networ"))
+
+  (class :tenki-weather-forecast/ForecastSourceStation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tenki-weather-forecast/entityId)
+    (:required [:tenki-weather-forecast/entityId :tenki-weather-forecast/dataWeight :tenki-weather-forecast/dataFreshnessHours :tenki-weather-forecast/isPrimarySource])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Kotoba S-form release record tracking versioned deployments of the application."))
+    (:meaning "A record linking a specific observation station to a forecast, indicating which station's data was used as input for forecast generation."))
 
-  (relation :tenki-weather-app/forecastFromStation
-    (:from :tenki-weather-app/ObservationStation)
-    (:to :tenki-weather-app/TenkiForecast)
-    (:foreign-key :tenki-weather-app/stationId))
+  (relation :tenki-weather-forecast/stationProvidesForecast
+    (:from :tenki-weather-forecast/ObservationStation)
+    (:to :tenki-weather-forecast/TenkiForecast)
+    (:foreign-key :tenki-weather-forecast/entityId))
 
-  (relation :tenki-weather-app/buildForRelease
-    (:from :tenki-weather-app/KotodamaRelease)
-    (:to :tenki-weather-app/AppBuildArtifact)
-    (:foreign-key :tenki-weather-app/releaseId))
+  (relation :tenki-weather-forecast/forecastDisplayedIn
+    (:from :tenki-weather-forecast/TenkiForecast)
+    (:to :tenki-weather-forecast/TenkiAppView)
+    (:foreign-key :tenki-weather-forecast/entityId))
 
-  (relation :tenki-weather-app/viewInBuild
-    (:from :tenki-weather-app/AppBuildArtifact)
-    (:to :tenki-weather-app/TenkiAppView)
-    (:foreign-key :tenki-weather-app/artifactId))
+  (relation :tenki-weather-forecast/buildPromotesRelease
+    (:from :tenki-weather-forecast/AppBuildArtifact)
+    (:to :tenki-weather-forecast/KotodamaRelease)
+    (:foreign-key :tenki-weather-forecast/entityId))
 
-  (relation :tenki-weather-app/forecastForView
-    (:from :tenki-weather-app/TenkiForecast)
-    (:to :tenki-weather-app/TenkiAppView)
-    (:foreign-key :tenki-weather-app/forecastId))
+  (relation :tenki-weather-forecast/releaseDeploysView
+    (:from :tenki-weather-forecast/KotodamaRelease)
+    (:to :tenki-weather-forecast/TenkiAppView)
+    (:foreign-key :tenki-weather-forecast/entityId))
 
-  (action :tenki-weather-app/publish-forecast
-    (:target :tenki-weather-app/TenkiForecast)
+  (relation :tenki-weather-forecast/sourceStationFeedsForecast
+    (:from :tenki-weather-forecast/ForecastSourceStation)
+    (:to :tenki-weather-forecast/TenkiForecast)
+    (:foreign-key :tenki-weather-forecast/entityId))
+
+  (cross-relation :tenki-weather-forecast/tenkiWeatherForecastToRepositoryAnchor
+    (:from :tenki-weather-forecast/ObservationStation)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :tenki-weather-forecast/repositoryAnchorId))
+
+  (cross-relation :tenki-weather-forecast/tenkiWeatherForecastToCanonicalParent
+    (:from :tenki-weather-forecast/ObservationStation)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :tenki-weather-forecast/canonicalTargetId))
+
+  (action :tenki-weather-forecast/deactivate-station
+    (:target :tenki-weather-forecast/ObservationStation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a new weather forecast record for a given region and time window."))
+    (:meaning "Sets the isActive property to false, removing the station from active forecast data collection."))
 
-  (action :tenki-weather-app/deactivate-station
-    (:target :tenki-weather-app/ObservationStation)
+  (action :tenki-weather-forecast/publish-forecast
+    (:target :tenki-weather-forecast/TenkiForecast)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an observation station as inactive, halting data collection."))
+    (:meaning "Sets isPublished to true, making the forecast available for display in app views."))
 
-  (action :tenki-weather-app/trigger-build
-    (:target :tenki-weather-app/AppBuildArtifact)
+  (action :tenki-weather-forecast/mount-view
+    (:target :tenki-weather-forecast/TenkiAppView)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates a new build artifact generation for the specified target platform."))
+    (:meaning "Sets isMounted to true and records the mountedAt timestamp, activating the view for users."))
 
-  (action :tenki-weather-app/mount-view
-    (:target :tenki-weather-app/TenkiAppView)
+  (action :tenki-weather-forecast/trigger-build
+    (:target :tenki-weather-forecast/AppBuildArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a view component as mounted and increments its render count."))
+    (:meaning "Creates a new build artifact record with buildStatus set to building and records the triggering entity."))
 
-  (action :tenki-weather-app/promote-release
-    (:target :tenki-weather-app/KotodamaRelease)
+  (action :tenki-weather-forecast/promote-release
+    (:target :tenki-weather-forecast/KotodamaRelease)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Promotes a release to stable status, making it available for production deployment."))
+    (:meaning "Advances the releaseStatus from approved to deployed and records the deployedAt timestamp."))
+
+  (action :tenki-weather-forecast/archive-release
+    (:target :tenki-weather-forecast/KotodamaRelease)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets the releaseStatus to archived, removing the release from active deployment pipelines."))
 
 )

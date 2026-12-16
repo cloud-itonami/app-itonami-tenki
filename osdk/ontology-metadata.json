@@ -1,8 +1,193 @@
 {
   "actionTypes": {
+    "archive-release": {
+      "apiName": "archive-release",
+      "description": "Sets the releaseStatus to archived, removing the release from active deployment pipelines.",
+      "displayName": "Archive Release",
+      "operations": [
+        {
+          "objectTypeApiName": "KotodamaRelease",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "approvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "releaseStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "releaseVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.archive-release",
+      "status": "ACTIVE"
+    },
     "deactivate-station": {
       "apiName": "deactivate-station",
-      "description": "Marks an observation station as inactive, halting data collection.",
+      "description": "Sets the isActive property to false, removing the station from active forecast data collection.",
       "displayName": "Deactivate Station",
       "operations": [
         {
@@ -11,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +220,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "elevationMeters": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ElevationMeters",
+          "required": false,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -115,15 +327,33 @@
           },
           "description": "",
           "displayName": "Longitude",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "stationId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StationId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StationCode",
           "required": true,
           "typeClasses": []
         },
@@ -160,8 +390,8 @@
     },
     "mount-view": {
       "apiName": "mount-view",
-      "description": "Marks a view component as mounted and increments its render count.",
-      "displayName": "Mount View",
+      "description": "Sets isMounted to true and records the mountedAt timestamp, activating the view for users.",
+      "displayName": "Mount App View",
       "operations": [
         {
           "objectTypeApiName": "TenkiAppView",
@@ -169,22 +399,22 @@
         }
       ],
       "parameters": {
-        "artifactId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "componentName": {
+        "componentPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentName",
-          "required": true,
+          "displayName": "ComponentPath",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -205,12 +435,12 @@
           "required": true,
           "typeClasses": []
         },
-        "entryPoint": {
+        "entityId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntryPoint",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -240,15 +470,6 @@
               }
             }
           }
-        },
-        "forecastId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ForecastId",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -291,15 +512,42 @@
           },
           "description": "",
           "displayName": "IsMounted",
+          "required": true,
+          "typeClasses": []
+        },
+        "mountedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "MountedAt",
           "required": false,
           "typeClasses": []
         },
-        "renderCount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RenderCount",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetPlatform": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetPlatform",
           "required": true,
           "typeClasses": []
         },
@@ -321,12 +569,12 @@
           "required": true,
           "typeClasses": []
         },
-        "viewId": {
+        "viewName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ViewId",
+          "displayName": "ViewName",
           "required": true,
           "typeClasses": []
         }
@@ -336,7 +584,7 @@
     },
     "promote-release": {
       "apiName": "promote-release",
-      "description": "Promotes a release to stable status, making it available for production deployment.",
+      "description": "Advances the releaseStatus from approved to deployed and records the deployedAt timestamp.",
       "displayName": "Promote Release",
       "operations": [
         {
@@ -345,6 +593,24 @@
         }
       ],
       "parameters": {
+        "approvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -354,12 +620,30 @@
           "required": true,
           "typeClasses": []
         },
+        "deployedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeployedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -425,39 +709,21 @@
             }
           }
         },
-        "isStable": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsStable",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "releaseDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReleaseDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseId": {
+        "releaseStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseId",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseNotes": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReleaseNotes",
+          "displayName": "ReleaseStatus",
           "required": true,
           "typeClasses": []
         },
@@ -468,6 +734,15 @@
           "description": "",
           "displayName": "ReleaseVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +769,7 @@
     },
     "publish-forecast": {
       "apiName": "publish-forecast",
-      "description": "Publishes a new weather forecast record for a given region and time window.",
+      "description": "Sets isPublished to true, making the forecast available for display in app views.",
       "displayName": "Publish Forecast",
       "operations": [
         {
@@ -503,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -518,6 +802,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -557,12 +850,12 @@
           "required": true,
           "typeClasses": []
         },
-        "forecastId": {
+        "forecastRegion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ForecastId",
+          "displayName": "ForecastRegion",
           "required": true,
           "typeClasses": []
         },
@@ -601,30 +894,30 @@
             }
           }
         },
-        "precipitationMm": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "precipitationProbability": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "PrecipitationMm",
+          "displayName": "PrecipitationProbability",
           "required": false,
           "typeClasses": []
         },
-        "regionCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegionCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "stationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StationId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -663,6 +956,15 @@
           "displayName": "WeatherCondition",
           "required": false,
           "typeClasses": []
+        },
+        "windSpeedKph": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WindSpeedKph",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-forecast",
@@ -670,7 +972,7 @@
     },
     "trigger-build": {
       "apiName": "trigger-build",
-      "description": "Initiates a new build artifact generation for the specified target platform.",
+      "description": "Creates a new build artifact record with buildStatus set to building and records the triggering entity.",
       "displayName": "Trigger Build",
       "operations": [
         {
@@ -679,31 +981,49 @@
         }
       ],
       "parameters": {
-        "artifactId": {
+        "artifactSizeBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ArtifactSizeBytes",
+          "required": false,
+          "typeClasses": []
+        },
+        "buildStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactId",
+          "displayName": "BuildStatus",
           "required": true,
           "typeClasses": []
         },
-        "buildTimestamp": {
+        "buildVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BuildVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "builtAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "BuildTimestamp",
-          "required": true,
+          "displayName": "BuiltAt",
+          "required": false,
           "typeClasses": []
         },
-        "buildTool": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BuildTool",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -721,6 +1041,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -786,30 +1115,39 @@
             }
           }
         },
-        "isRelease": {
+        "isPromoted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRelease",
+          "displayName": "IsPromoted",
           "required": false,
           "typeClasses": []
         },
-        "releaseId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReleaseId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "targetPlatform": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetPlatform",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "triggeredBy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TriggeredBy",
           "required": true,
           "typeClasses": []
         },
@@ -838,117 +1176,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tenki under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AppBuildArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,20 +1287,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentRelease",
-          "cardinality": "ONE",
-          "displayName": "parentRelease",
-          "foreignKeyPropertyApiName": "releaseId",
-          "linkTypeRid": "ri.KotodamaRelease.build-for-release.AppBuildArtifact",
-          "objectTypeApiName": "KotodamaRelease",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "includedViews",
+          "apiName": "releases",
           "cardinality": "MANY",
-          "displayName": "includedViews",
-          "linkTypeRid": "ri.AppBuildArtifact.view-in-build.TenkiAppView",
-          "objectTypeApiName": "TenkiAppView",
+          "displayName": "releases",
+          "linkTypeRid": "ri.AppBuildArtifact.build-promotes-release.KotodamaRelease",
+          "objectTypeApiName": "KotodamaRelease",
           "status": "ACTIVE"
         }
       ],
@@ -978,46 +1299,70 @@
         "aliases": [],
         "apiName": "AppBuildArtifact",
         "datasources": [],
-        "description": "A compiled build artifact produced by the shadow-cljs or Tauri build pipeline for distribution.",
-        "displayName": "Application Build Artifact",
+        "description": "A compiled build artifact produced by the shadow-cljs pipeline, representing a deployable version of the weather application.",
+        "displayName": "Build Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "artifactId",
+        "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "artifactSizeBytes": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.AppBuildArtifact.artifactId",
+            "displayName": "ArtifactSizeBytes",
+            "rid": "ri.AppBuildArtifact.artifactSizeBytes",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildTimestamp": {
+          "buildStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BuildStatus",
+            "rid": "ri.AppBuildArtifact.buildStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "buildVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BuildVersion",
+            "rid": "ri.AppBuildArtifact.buildVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "builtAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "BuildTimestamp",
-            "rid": "ri.AppBuildArtifact.buildTimestamp",
+            "displayName": "BuiltAt",
+            "rid": "ri.AppBuildArtifact.builtAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "buildTool": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BuildTool",
-            "rid": "ri.AppBuildArtifact.buildTool",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AppBuildArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1048,6 +1393,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AppBuildArtifact.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1072,36 +1429,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRelease": {
+          "isPromoted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRelease",
-            "rid": "ri.AppBuildArtifact.isRelease",
+            "displayName": "IsPromoted",
+            "rid": "ri.AppBuildArtifact.isPromoted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseId",
-            "rid": "ri.AppBuildArtifact.releaseId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AppBuildArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetPlatform": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetPlatform",
-            "rid": "ri.AppBuildArtifact.targetPlatform",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AppBuildArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triggeredBy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TriggeredBy",
+            "rid": "ri.AppBuildArtifact.triggeredBy",
             "status": {
               "type": "active"
             },
@@ -1135,14 +1504,14 @@
         },
         "rid": "ri.AppBuildArtifact",
         "status": "ACTIVE",
-        "titleProperty": "artifactId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "KotodamaRelease": {
+    "ForecastSourceStation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,11 +1520,217 @@
       },
       "linkTypes": [
         {
-          "apiName": "buildArtifacts",
+          "apiName": "forecasts",
           "cardinality": "MANY",
-          "displayName": "buildArtifacts",
-          "linkTypeRid": "ri.KotodamaRelease.build-for-release.AppBuildArtifact",
+          "displayName": "forecasts",
+          "linkTypeRid": "ri.ForecastSourceStation.source-station-feeds-forecast.TenkiForecast",
+          "objectTypeApiName": "TenkiForecast",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ForecastSourceStation",
+        "datasources": [],
+        "description": "A record linking a specific observation station to a forecast, indicating which station's data was used as input for forecast generation.",
+        "displayName": "Forecast Source Station",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ForecastSourceStation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ForecastSourceStation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataFreshnessHours": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DataFreshnessHours",
+            "rid": "ri.ForecastSourceStation.dataFreshnessHours",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DataWeight",
+            "rid": "ri.ForecastSourceStation.dataWeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ForecastSourceStation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ForecastSourceStation.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ForecastSourceStation.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ForecastSourceStation.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPrimarySource": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPrimarySource",
+            "rid": "ri.ForecastSourceStation.isPrimarySource",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ForecastSourceStation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ForecastSourceStation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ForecastSourceStation.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ForecastSourceStation.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ForecastSourceStation",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "KotodamaRelease": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "buildArtifact",
+          "cardinality": "ONE",
+          "displayName": "buildArtifact",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AppBuildArtifact.build-promotes-release.KotodamaRelease",
           "objectTypeApiName": "AppBuildArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "deployedViews",
+          "cardinality": "MANY",
+          "displayName": "deployedViews",
+          "linkTypeRid": "ri.KotodamaRelease.release-deploys-view.TenkiAppView",
+          "objectTypeApiName": "TenkiAppView",
           "status": "ACTIVE"
         }
       ],
@@ -1163,7 +1738,7 @@
         "aliases": [],
         "apiName": "KotodamaRelease",
         "datasources": [],
-        "description": "A Kotoba S-form release record tracking versioned deployments of the application.",
+        "description": "A governed release record in the Kotodama system that tracks the lifecycle of a software release from draft through validation to deployment.",
         "displayName": "Kotodama Release",
         "icon": {
           "color": "#2D72D2",
@@ -1171,8 +1746,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "releaseId",
+        "primaryKey": "entityId",
         "properties": {
+          "approvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedAt",
+            "rid": "ri.KotodamaRelease.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotodamaRelease.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1185,12 +1784,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "deployedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeployedAt",
+            "rid": "ri.KotodamaRelease.deployedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KotodamaRelease.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.KotodamaRelease.entityId",
             "status": {
               "type": "active"
             },
@@ -1221,48 +1844,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStable": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsStable",
-            "rid": "ri.KotodamaRelease.isStable",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releaseDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ReleaseDate",
-            "rid": "ri.KotodamaRelease.releaseDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "releaseId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseId",
-            "rid": "ri.KotodamaRelease.releaseId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotodamaRelease.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseNotes": {
+          "releaseStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseNotes",
-            "rid": "ri.KotodamaRelease.releaseNotes",
+            "displayName": "ReleaseStatus",
+            "rid": "ri.KotodamaRelease.releaseStatus",
             "status": {
               "type": "active"
             },
@@ -1275,6 +1874,18 @@
             },
             "displayName": "ReleaseVersion",
             "rid": "ri.KotodamaRelease.releaseVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotodamaRelease.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1308,14 +1919,14 @@
         },
         "rid": "ri.KotodamaRelease",
         "status": "ACTIVE",
-        "titleProperty": "releaseId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ObservationStation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1327,8 +1938,26 @@
           "apiName": "forecasts",
           "cardinality": "MANY",
           "displayName": "forecasts",
-          "linkTypeRid": "ri.ObservationStation.forecast-from-station.TenkiForecast",
+          "linkTypeRid": "ri.ObservationStation.station-provides-forecast.TenkiForecast",
           "objectTypeApiName": "TenkiForecast",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tenki-weather-forecast-to-repository-anchor.ObservationStation",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tenki-weather-forecast-to-canonical-parent.ObservationStation",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1336,7 +1965,7 @@
         "aliases": [],
         "apiName": "ObservationStation",
         "datasources": [],
-        "description": "A physical weather observation station that collects and reports meteorological data.",
+        "description": "A physical weather observation station that records environmental measurements and feeds data into the forecast pipeline.",
         "displayName": "Observation Station",
         "icon": {
           "color": "#2D72D2",
@@ -1344,8 +1973,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "stationId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ObservationStation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1364,6 +2005,30 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ObservationStation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "elevationMeters": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ElevationMeters",
+            "rid": "ri.ObservationStation.elevationMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ObservationStation.entityId",
             "status": {
               "type": "active"
             },
@@ -1430,12 +2095,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StationId",
-            "rid": "ri.ObservationStation.stationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ObservationStation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ObservationStation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StationCode",
+            "rid": "ri.ObservationStation.stationCode",
             "status": {
               "type": "active"
             },
@@ -1481,14 +2170,14 @@
         },
         "rid": "ri.ObservationStation",
         "status": "ACTIVE",
-        "titleProperty": "stationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TenkiAppView": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1497,21 +2186,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "containingBuild",
+          "apiName": "forecast",
           "cardinality": "ONE",
-          "displayName": "containingBuild",
-          "foreignKeyPropertyApiName": "artifactId",
-          "linkTypeRid": "ri.AppBuildArtifact.view-in-build.TenkiAppView",
-          "objectTypeApiName": "AppBuildArtifact",
+          "displayName": "forecast",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TenkiForecast.forecast-displayed-in.TenkiAppView",
+          "objectTypeApiName": "TenkiForecast",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceForecast",
+          "apiName": "release",
           "cardinality": "ONE",
-          "displayName": "sourceForecast",
-          "foreignKeyPropertyApiName": "forecastId",
-          "linkTypeRid": "ri.TenkiForecast.forecast-for-view.TenkiAppView",
-          "objectTypeApiName": "TenkiForecast",
+          "displayName": "release",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.KotodamaRelease.release-deploys-view.TenkiAppView",
+          "objectTypeApiName": "KotodamaRelease",
           "status": "ACTIVE"
         }
       ],
@@ -1519,34 +2208,34 @@
         "aliases": [],
         "apiName": "TenkiAppView",
         "datasources": [],
-        "description": "A ClojureScript reagent/re-frame view component rendered in the weather application UI.",
-        "displayName": "App View Component",
+        "description": "A rendered view of the weather application displaying forecast data, station information, and UI state for a specific deployment target.",
+        "displayName": "App View",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "viewId",
+        "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.TenkiAppView.artifactId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TenkiAppView.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "componentName": {
+          "componentPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentName",
-            "rid": "ri.TenkiAppView.componentName",
+            "displayName": "ComponentPath",
+            "rid": "ri.TenkiAppView.componentPath",
             "status": {
               "type": "active"
             },
@@ -1577,12 +2266,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entryPoint": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EntryPoint",
-            "rid": "ri.TenkiAppView.entryPoint",
+            "displayName": "EntityId",
+            "rid": "ri.TenkiAppView.entityId",
             "status": {
               "type": "active"
             },
@@ -1595,18 +2284,6 @@
             },
             "displayName": "ExecutionMode",
             "rid": "ri.TenkiAppView.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "forecastId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ForecastId",
-            "rid": "ri.TenkiAppView.forecastId",
             "status": {
               "type": "active"
             },
@@ -1637,12 +2314,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "renderCount": {
+          "mountedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "RenderCount",
-            "rid": "ri.TenkiAppView.renderCount",
+            "displayName": "MountedAt",
+            "rid": "ri.TenkiAppView.mountedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TenkiAppView.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TenkiAppView.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetPlatform": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetPlatform",
+            "rid": "ri.TenkiAppView.targetPlatform",
             "status": {
               "type": "active"
             },
@@ -1673,12 +2386,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "viewId": {
+          "viewName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ViewId",
-            "rid": "ri.TenkiAppView.viewId",
+            "displayName": "ViewName",
+            "rid": "ri.TenkiAppView.viewName",
             "status": {
               "type": "active"
             },
@@ -1688,14 +2401,14 @@
         },
         "rid": "ri.TenkiAppView",
         "status": "ACTIVE",
-        "titleProperty": "viewId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TenkiForecast": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1704,20 +2417,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceStation",
+          "apiName": "sourceStations",
           "cardinality": "ONE",
-          "displayName": "sourceStation",
-          "foreignKeyPropertyApiName": "stationId",
-          "linkTypeRid": "ri.ObservationStation.forecast-from-station.TenkiForecast",
+          "displayName": "sourceStations",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ObservationStation.station-provides-forecast.TenkiForecast",
           "objectTypeApiName": "ObservationStation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "displayedViews",
+          "apiName": "appViews",
           "cardinality": "MANY",
-          "displayName": "displayedViews",
-          "linkTypeRid": "ri.TenkiForecast.forecast-for-view.TenkiAppView",
+          "displayName": "appViews",
+          "linkTypeRid": "ri.TenkiForecast.forecast-displayed-in.TenkiAppView",
           "objectTypeApiName": "TenkiAppView",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceStation",
+          "cardinality": "ONE",
+          "displayName": "sourceStation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ForecastSourceStation.source-station-feeds-forecast.TenkiForecast",
+          "objectTypeApiName": "ForecastSourceStation",
           "status": "ACTIVE"
         }
       ],
@@ -1725,7 +2447,7 @@
         "aliases": [],
         "apiName": "TenkiForecast",
         "datasources": [],
-        "description": "A weather forecast record for a specific region and time window, produced by the tenki.etzhayyim.com service.",
+        "description": "A generated weather forecast record produced from observation station data, covering a specific geographic region and time window.",
         "displayName": "Weather Forecast",
         "icon": {
           "color": "#2D72D2",
@@ -1733,8 +2455,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "forecastId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TenkiForecast.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1753,6 +2487,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TenkiForecast.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TenkiForecast.entityId",
             "status": {
               "type": "active"
             },
@@ -1783,12 +2529,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "forecastId": {
+          "forecastRegion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ForecastId",
-            "rid": "ri.TenkiForecast.forecastId",
+            "displayName": "ForecastRegion",
+            "rid": "ri.TenkiForecast.forecastRegion",
             "status": {
               "type": "active"
             },
@@ -1807,36 +2553,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "precipitationMm": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TenkiForecast.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "precipitationProbability": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "PrecipitationMm",
-            "rid": "ri.TenkiForecast.precipitationMm",
+            "displayName": "PrecipitationProbability",
+            "rid": "ri.TenkiForecast.precipitationProbability",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regionCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegionCode",
-            "rid": "ri.TenkiForecast.regionCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StationId",
-            "rid": "ri.TenkiForecast.stationId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TenkiForecast.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1890,61 +2636,195 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "windSpeedKph": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WindSpeedKph",
+            "rid": "ri.TenkiForecast.windSpeedKph",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.TenkiForecast",
         "status": "ACTIVE",
-        "titleProperty": "forecastId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tenkiWeatherForecastGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tenkiWeatherForecastGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tenki-weather-forecast-to-repository-anchor.ObservationStation",
+          "objectTypeApiName": "ObservationStation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tenkiWeatherForecastDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tenkiWeatherForecastDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tenki-weather-forecast-to-canonical-parent.ObservationStation",
+          "objectTypeApiName": "ObservationStation",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTenki",
-    "description": "Ontology for the Itonami weather application covering forecast data, observation stations, and the ClojureScript/Tauri delivery pipeline.",
-    "displayName": "Tenki Weather App Ontology",
+    "description": "Domain ontology for the Itonami weather application covering observation stations, forecast generation, app view rendering, build artifacts, and Kotodama release governance.",
+    "displayName": "Tenki Weather Forecast Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tenki-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

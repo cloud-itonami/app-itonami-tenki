@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TenkiForecast } from './TenkiForecast.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +19,36 @@ import type {
 
 export namespace ObservationStation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'elevationMeters'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
     | 'latitude'
     | 'longitude'
-    | 'stationId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stationCode'
     | 'stationName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly forecasts: TenkiForecast.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +61,18 @@ export namespace ObservationStation {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ElevationMeters'
+     */
+    readonly elevationMeters: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,9 +106,21 @@ export namespace ObservationStation {
     /**
      *   property status: active
      *
-     *   display name: 'StationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly stationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StationCode'
+     */
+    readonly stationCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +160,16 @@ export interface ObservationStation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ObservationStation';
-  primaryKeyApiName: 'stationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ObservationStation.ObjectSet;
     props: ObservationStation.Props;
     linksType: ObservationStation.Links;
     strictProps: ObservationStation.StrictProps;
-    requiredProps: 'stationId';
+    requiredProps: 'entityId';
     apiName: 'ObservationStation';
-    description: 'A physical weather observation station that collects and reports meteorological data.';
+    description: 'A physical weather observation station that records environmental measurements and feeds data into the forecast pipeline.';
     displayName: 'Observation Station';
     icon: {
       type: 'blueprint';
@@ -139,18 +178,26 @@ export interface ObservationStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       forecasts: $ObjectMetadata.Link<TenkiForecast, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +210,18 @@ export interface ObservationStation extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ElevationMeters'
+       */
+      elevationMeters: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +255,21 @@ export interface ObservationStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StationId'
+       *   display name: 'OntologyVerificationState'
        */
-      stationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StationCode'
+       */
+      stationCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +291,7 @@ export interface ObservationStation extends $ObjectTypeDefinition {
     };
     rid: 'ri.ObservationStation';
     status: 'ACTIVE';
-    titleProperty: 'stationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +301,7 @@ export const ObservationStation = {
   type: 'object',
   apiName: 'ObservationStation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ObservationStation',

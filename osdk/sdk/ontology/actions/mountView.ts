@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace mountView {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    componentName: {
-      displayName: 'ComponentName';
+    componentPath: {
+      displayName: 'ComponentPath';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,8 +35,8 @@ export namespace mountView {
       nullable: false;
       type: 'boolean';
     };
-    entryPoint: {
-      displayName: 'EntryPoint';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -45,12 +45,6 @@ export namespace mountView {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    forecastId: {
-      displayName: 'ForecastId';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     governanceStatus: {
@@ -62,14 +56,32 @@ export namespace mountView {
     isMounted: {
       displayName: 'IsMounted';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    renderCount: {
-      displayName: 'RenderCount';
+    mountedAt: {
+      displayName: 'MountedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetPlatform: {
+      displayName: 'TargetPlatform';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,8 +95,8 @@ export namespace mountView {
       nullable: false;
       type: 'string';
     };
-    viewId: {
-      displayName: 'ViewId';
+    viewName: {
+      displayName: 'ViewName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,40 +104,44 @@ export namespace mountView {
   };
 
   /**
-   * Marks a view component as mounted and increments its render count.
+   * Sets isMounted to true and records the mountedAt timestamp, activating the view for users.
    */
   export interface Params {
-    readonly artifactId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly componentName: ActionParam.PrimitiveType<'string'>;
+    readonly componentPath?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryPoint: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly forecastId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMounted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isMounted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly renderCount: ActionParam.PrimitiveType<'integer'>;
+    readonly mountedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetPlatform: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly viewId: ActionParam.PrimitiveType<'string'>;
+    readonly viewName: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a view component as mounted and increments its render count.
+     * Sets isMounted to true and records the mountedAt timestamp, activating the view for users.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: mountView.Params,
@@ -140,31 +156,33 @@ export namespace mountView {
 }
 
 /**
- * Marks a view component as mounted and increments its render count.
+ * Sets isMounted to true and records the mountedAt timestamp, activating the view for users.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [artifactId]
- * @param {ActionParam.PrimitiveType<"string">} componentName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [componentPath]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entryPoint
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [forecastId]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMounted]
- * @param {ActionParam.PrimitiveType<"integer">} renderCount
+ * @param {ActionParam.PrimitiveType<"boolean">} isMounted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [mountedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetPlatform
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} viewId
+ * @param {ActionParam.PrimitiveType<"string">} viewName
  */
 export interface mountView extends ActionDefinition<mountView.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'mountView';
-    description: 'Marks a view component as mounted and increments its render count.';
-    displayName: 'Mount View';
+    description: 'Sets isMounted to true and records the mountedAt timestamp, activating the view for users.';
+    displayName: 'Mount App View';
     modifiedEntities: {
       TenkiAppView: {
         created: true;

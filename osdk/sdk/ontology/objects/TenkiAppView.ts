@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AppBuildArtifact } from './AppBuildArtifact.js';
 import type { TenkiForecast } from './TenkiForecast.js';
+import type { KotodamaRelease } from './KotodamaRelease.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,38 +18,40 @@ import type {
 
 export namespace TenkiAppView {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'componentName'
+    | 'canonicalTargetId'
+    | 'componentPath'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryPoint'
+    | 'entityId'
     | 'executionMode'
-    | 'forecastId'
     | 'governanceStatus'
     | 'isMounted'
-    | 'renderCount'
+    | 'mountedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetPlatform'
     | 'updatedAt'
     | 'validationDigest'
-    | 'viewId';
+    | 'viewName';
 
   export interface Links {
-    readonly containingBuild: $SingleLinkAccessor<AppBuildArtifact>;
-    readonly sourceForecast: $SingleLinkAccessor<TenkiForecast>;
+    readonly forecast: $SingleLinkAccessor<TenkiForecast>;
+    readonly release: $SingleLinkAccessor<KotodamaRelease>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentName'
+     *   display name: 'ComponentPath'
      */
-    readonly componentName: $PropType['string'] | undefined;
+    readonly componentPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,21 +67,15 @@ export namespace TenkiAppView {
     /**
      *   property status: active
      *
-     *   display name: 'EntryPoint'
+     *   display name: 'EntityId'
      */
-    readonly entryPoint: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ForecastId'
-     */
-    readonly forecastId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +91,27 @@ export namespace TenkiAppView {
     /**
      *   property status: active
      *
-     *   display name: 'RenderCount'
+     *   display name: 'MountedAt'
      */
-    readonly renderCount: $PropType['integer'] | undefined;
+    readonly mountedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetPlatform'
+     */
+    readonly targetPlatform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,9 +127,9 @@ export namespace TenkiAppView {
     /**
      *   property status: active
      *
-     *   display name: 'ViewId'
+     *   display name: 'ViewName'
      */
-    readonly viewId: $PropType['string'];
+    readonly viewName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,17 +151,17 @@ export interface TenkiAppView extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TenkiAppView';
-  primaryKeyApiName: 'viewId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TenkiAppView.ObjectSet;
     props: TenkiAppView.Props;
     linksType: TenkiAppView.Links;
     strictProps: TenkiAppView.StrictProps;
-    requiredProps: 'viewId';
+    requiredProps: 'entityId';
     apiName: 'TenkiAppView';
-    description: 'A ClojureScript reagent/re-frame view component rendered in the weather application UI.';
-    displayName: 'App View Component';
+    description: 'A rendered view of the weather application displaying forecast data, station information, and UI state for a specific deployment target.';
+    displayName: 'App View';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +169,31 @@ export interface TenkiAppView extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      containingBuild: $ObjectMetadata.Link<AppBuildArtifact, false>;
-      sourceForecast: $ObjectMetadata.Link<TenkiForecast, false>;
+      forecast: $ObjectMetadata.Link<TenkiForecast, false>;
+      release: $ObjectMetadata.Link<KotodamaRelease, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'viewId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentName'
+       *   display name: 'ComponentPath'
        */
-      componentName: $PropertyDef<'string', 'nullable', 'single'>;
+      componentPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,21 +209,15 @@ export interface TenkiAppView extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryPoint'
+       *   display name: 'EntityId'
        */
-      entryPoint: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ForecastId'
-       */
-      forecastId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +233,27 @@ export interface TenkiAppView extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RenderCount'
+       *   display name: 'MountedAt'
        */
-      renderCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      mountedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetPlatform'
+       */
+      targetPlatform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,13 +269,13 @@ export interface TenkiAppView extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViewId'
+       *   display name: 'ViewName'
        */
-      viewId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      viewName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.TenkiAppView';
     status: 'ACTIVE';
-    titleProperty: 'viewId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +285,7 @@ export const TenkiAppView = {
   type: 'object',
   apiName: 'TenkiAppView',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'viewId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TenkiAppView',

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishForecast {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace publishForecast {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,8 +47,8 @@ export namespace publishForecast {
       nullable: false;
       type: 'timestamp';
     };
-    forecastId: {
-      displayName: 'ForecastId';
+    forecastRegion: {
+      displayName: 'ForecastRegion';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,20 +59,20 @@ export namespace publishForecast {
       nullable: false;
       type: 'string';
     };
-    precipitationMm: {
-      displayName: 'PrecipitationMm';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    precipitationProbability: {
+      displayName: 'PrecipitationProbability';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    regionCode: {
-      displayName: 'RegionCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    stationId: {
-      displayName: 'StationId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -89,29 +101,39 @@ export namespace publishForecast {
       nullable: true;
       type: 'string';
     };
+    windSpeedKph: {
+      displayName: 'WindSpeedKph';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
   };
 
   /**
-   * Publishes a new weather forecast record for a given region and time window.
+   * Sets isPublished to true, making the forecast available for display in app views.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly forecastDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly forecastId: ActionParam.PrimitiveType<'string'>;
+    readonly forecastRegion: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly precipitationMm?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly regionCode: ActionParam.PrimitiveType<'string'>;
+    readonly precipitationProbability?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly stationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly temperatureCelsius: ActionParam.PrimitiveType<'double'>;
 
@@ -120,12 +142,14 @@ export namespace publishForecast {
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly weatherCondition?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly windSpeedKph?: ActionParam.PrimitiveType<'double'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a new weather forecast record for a given region and time window.
+     * Sets isPublished to true, making the forecast available for display in app views.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishForecast.Params,
@@ -140,30 +164,33 @@ export namespace publishForecast {
 }
 
 /**
- * Publishes a new weather forecast record for a given region and time window.
+ * Sets isPublished to true, making the forecast available for display in app views.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} forecastDate
- * @param {ActionParam.PrimitiveType<"string">} forecastId
+ * @param {ActionParam.PrimitiveType<"string">} forecastRegion
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [precipitationMm]
- * @param {ActionParam.PrimitiveType<"string">} regionCode
- * @param {ActionParam.PrimitiveType<"string">} [stationId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [precipitationProbability]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} temperatureCelsius
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} [weatherCondition]
+ * @param {ActionParam.PrimitiveType<"double">} [windSpeedKph]
  */
 export interface publishForecast extends ActionDefinition<publishForecast.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishForecast';
-    description: 'Publishes a new weather forecast record for a given region and time window.';
+    description: 'Sets isPublished to true, making the forecast available for display in app views.';
     displayName: 'Publish Forecast';
     modifiedEntities: {
       TenkiForecast: {
